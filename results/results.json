@@ -1,0 +1,767 @@
+{
+ "window": [
+  1000,
+  1999
+ ],
+ "museums": {
+  "Met": {
+   "rows": 503480,
+   "kinds": {
+    "exact": 127970,
+    "other": 324830,
+    "circa": 48205,
+    "dated": 1087,
+    "circa_bc": 1388
+   },
+   "objects": {
+    "exact": {
+     "n": 124923,
+     "share_end_0": 0.1331,
+     "share_end_0_lo": 0.1312,
+     "share_end_0_hi": 0.135,
+     "share_end_0_or_5": 0.221,
+     "share_mult_50": 0.0205,
+     "share_mult_100": 0.0079,
+     "whipple": 110.4761,
+     "whipple_lo": 109.33,
+     "whipple_hi": 111.6307,
+     "rounded_share": 0.0262
+    },
+    "circa": {
+     "n": 48001,
+     "share_end_0": 0.3831,
+     "share_end_0_lo": 0.3787,
+     "share_end_0_hi": 0.3874,
+     "share_end_0_or_5": 0.5524,
+     "share_mult_50": 0.1288,
+     "share_mult_100": 0.0798,
+     "whipple": 276.1817,
+     "whipple_lo": 273.9555,
+     "whipple_hi": 278.4038,
+     "rounded_share": 0.4405
+    },
+    "dated": {
+     "n": 1062,
+     "share_end_0": 0.1422,
+     "share_end_0_lo": 0.1225,
+     "share_end_0_hi": 0.1645,
+     "share_end_0_or_5": 0.2655,
+     "share_mult_50": 0.0254,
+     "share_mult_100": 0.0075,
+     "whipple": 132.7684,
+     "whipple_lo": 119.9277,
+     "whipple_hi": 146.4541,
+     "rounded_share": 0.0819
+    },
+    "exact_named": {
+     "n": 118798,
+     "share_end_0": 0.1276,
+     "share_end_0_lo": 0.1257,
+     "share_end_0_hi": 0.1295,
+     "share_end_0_or_5": 0.2157,
+     "share_mult_50": 0.0181,
+     "share_mult_100": 0.0064,
+     "whipple": 107.8301,
+     "whipple_lo": 106.6653,
+     "whipple_hi": 109.0041,
+     "rounded_share": 0.0196
+    },
+    "circa_named": {
+     "n": 35450,
+     "share_end_0": 0.3073,
+     "share_end_0_lo": 0.3026,
+     "share_end_0_hi": 0.3122,
+     "share_end_0_or_5": 0.4667,
+     "share_mult_50": 0.0847,
+     "share_mult_100": 0.052,
+     "whipple": 233.3286,
+     "whipple_lo": 230.7339,
+     "whipple_hi": 235.927,
+     "rounded_share": 0.3333
+    },
+    "exact_anonymous": {
+     "n": 6125,
+     "share_end_0": 0.2397,
+     "share_end_0_lo": 0.2291,
+     "share_end_0_hi": 0.2505,
+     "share_end_0_or_5": 0.3236,
+     "share_mult_50": 0.066,
+     "share_mult_100": 0.0358,
+     "whipple": 161.7959,
+     "whipple_lo": 155.9944,
+     "whipple_hi": 167.708,
+     "rounded_share": 0.1545
+    },
+    "circa_anonymous": {
+     "n": 12551,
+     "share_end_0": 0.597,
+     "share_end_0_lo": 0.5884,
+     "share_end_0_hi": 0.6056,
+     "share_end_0_or_5": 0.7944,
+     "share_mult_50": 0.2534,
+     "share_mult_100": 0.1583,
+     "whipple": 397.2193,
+     "whipple_lo": 393.6396,
+     "whipple_hi": 400.709,
+     "rounded_share": 0.743
+    }
+   },
+   "lots": {
+    "exact": {
+     "n": 49577,
+     "share_end_0": 0.1035,
+     "share_end_0_lo": 0.1008,
+     "share_end_0_hi": 0.1062,
+     "share_end_0_or_5": 0.2,
+     "share_mult_50": 0.021,
+     "share_mult_100": 0.0087,
+     "whipple": 100.0061,
+     "whipple_lo": 98.2571,
+     "whipple_hi": 101.7782,
+     "rounded_share": 0.0
+    },
+    "circa": {
+     "n": 20765,
+     "share_end_0": 0.382,
+     "share_end_0_lo": 0.3754,
+     "share_end_0_hi": 0.3886,
+     "share_end_0_or_5": 0.5522,
+     "share_mult_50": 0.1205,
+     "share_mult_100": 0.0758,
+     "whipple": 276.0896,
+     "whipple_lo": 272.7032,
+     "whipple_hi": 279.4663,
+     "rounded_share": 0.4402
+    },
+    "dated": {
+     "n": 751,
+     "share_end_0": 0.1238,
+     "share_end_0_lo": 0.1022,
+     "share_end_0_hi": 0.1493,
+     "share_end_0_or_5": 0.2157,
+     "share_mult_50": 0.02,
+     "share_mult_100": 0.0053,
+     "whipple": 107.8562,
+     "whipple_lo": 93.8903,
+     "whipple_hi": 123.2689,
+     "rounded_share": 0.0196
+    },
+    "exact_named": {
+     "n": 46965,
+     "share_end_0": 0.0993,
+     "share_end_0_lo": 0.0966,
+     "share_end_0_hi": 0.102,
+     "share_end_0_or_5": 0.1955,
+     "share_mult_50": 0.0198,
+     "share_mult_100": 0.008,
+     "whipple": 97.7536,
+     "whipple_lo": 95.9727,
+     "whipple_hi": 99.5595,
+     "rounded_share": -0.0056
+    },
+    "circa_named": {
+     "n": 15536,
+     "share_end_0": 0.3121,
+     "share_end_0_lo": 0.3049,
+     "share_end_0_hi": 0.3194,
+     "share_end_0_or_5": 0.4813,
+     "share_mult_50": 0.0768,
+     "share_mult_100": 0.0457,
+     "whipple": 240.6668,
+     "whipple_lo": 236.7412,
+     "whipple_hi": 244.5971,
+     "rounded_share": 0.3517
+    },
+    "exact_anonymous": {
+     "n": 3140,
+     "share_end_0": 0.1704,
+     "share_end_0_lo": 0.1576,
+     "share_end_0_hi": 0.1839,
+     "share_end_0_or_5": 0.2713,
+     "share_mult_50": 0.0385,
+     "share_mult_100": 0.0197,
+     "whipple": 135.6688,
+     "whipple_lo": 128.0356,
+     "whipple_hi": 143.5814,
+     "rounded_share": 0.0892
+    },
+    "circa_anonymous": {
+     "n": 5947,
+     "share_end_0": 0.5821,
+     "share_end_0_lo": 0.5696,
+     "share_end_0_hi": 0.5946,
+     "share_end_0_or_5": 0.7594,
+     "share_mult_50": 0.2401,
+     "share_mult_100": 0.1559,
+     "whipple": 379.6872,
+     "whipple_lo": 374.1724,
+     "whipple_hi": 385.0346,
+     "rounded_share": 0.6992
+    }
+   },
+   "departments_anonymous_rounder": [
+    9,
+    10
+   ],
+   "label_counts": {
+    "ca. 1599": 5,
+    "ca. 1600": 524,
+    "ca. 1601": 4,
+    "ca. 1699": 2,
+    "ca. 1700": 389,
+    "ca. 1701": 1,
+    "ca. 1749": 28,
+    "ca. 1750": 632,
+    "ca. 1751": 14,
+    "ca. 1799": 17,
+    "ca. 1800": 716,
+    "ca. 1801": 20,
+    "ca. 1849": 42,
+    "ca. 1850": 724,
+    "ca. 1851": 23,
+    "ca. 1899": 69,
+    "ca. 1900": 1627,
+    "ca. 1901": 192
+   },
+   "top_circa_years_objects": [
+    [
+     1888,
+     2110
+    ],
+    [
+     1900,
+     1648
+    ],
+    [
+     1850,
+     731
+    ],
+    [
+     1800,
+     724
+    ],
+    [
+     1910,
+     713
+    ],
+    [
+     1930,
+     712
+    ],
+    [
+     1925,
+     699
+    ],
+    [
+     1890,
+     678
+    ],
+    [
+     1920,
+     675
+    ],
+    [
+     1870,
+     648
+    ]
+   ],
+   "top_circa_years_lots": [
+    {
+     "year": 1888,
+     "objects": 2110,
+     "largest_lot": [
+      "63.350",
+      1800
+     ]
+    },
+    {
+     "year": 1900,
+     "objects": 1648,
+     "largest_lot": [
+      "08.21",
+      658
+     ]
+    },
+    {
+     "year": 1850,
+     "objects": 731,
+     "largest_lot": [
+      "2009.300",
+      64
+     ]
+    },
+    {
+     "year": 1800,
+     "objects": 724,
+     "largest_lot": [
+      "33.120",
+      42
+     ]
+    },
+    {
+     "year": 1910,
+     "objects": 713,
+     "largest_lot": [
+      "63.350",
+      227
+     ]
+    }
+   ],
+   "circa_1701_any_form": [
+    {
+     "date": "ca. 1701",
+     "title": "Prince A'zam Shah Enters Ahmedabad",
+     "number": "2022.194"
+    }
+   ],
+   "circa_bc": {
+    "n": 1388,
+    "share_mult_10": 0.8127,
+    "share_mult_100": 0.2846
+   },
+   "circa_highlight": {
+    "highlight": {
+     "n": 271,
+     "share_end_0": 0.5461,
+     "share_end_0_lo": 0.4866,
+     "share_end_0_hi": 0.6043,
+     "share_end_0_or_5": 0.7011,
+     "share_mult_50": 0.2214,
+     "share_mult_100": 0.1365,
+     "whipple": 350.5535,
+     "whipple_lo": 322.0511,
+     "whipple_hi": 376.2449,
+     "rounded_share": 0.6264,
+     "share_anonymous": 0.2952
+    },
+    "other": {
+     "n": 20557,
+     "share_end_0": 0.3807,
+     "share_end_0_lo": 0.3741,
+     "share_end_0_hi": 0.3874,
+     "share_end_0_or_5": 0.5508,
+     "share_mult_50": 0.1198,
+     "share_mult_100": 0.0753,
+     "whipple": 275.405,
+     "whipple_lo": 272.0007,
+     "whipple_hi": 278.7998,
+     "rounded_share": 0.4385,
+     "share_anonymous": 0.2661
+    }
+   },
+   "circa_bce_by_department_lots": {
+    "Greek and Roman Art": {
+     "n": 554,
+     "share_mult_10": 0.9495,
+     "share_mult_50": 0.3412,
+     "share_mult_100": 0.2274
+    },
+    "Egyptian Art": {
+     "n": 56,
+     "share_mult_10": 0.8393,
+     "share_mult_50": 0.7143,
+     "share_mult_100": 0.5
+    }
+   },
+   "metadata_date_max": "2026-11-30T04:52:47",
+   "circa_range": {
+    "objects": {
+     "n": 48001,
+     "share_plus_minus_5": 0.5144,
+     "most_common_widths": [
+      [
+       10,
+       24890
+      ],
+      [
+       4,
+       4947
+      ],
+      [
+       0,
+       4384
+      ],
+      [
+       20,
+       2674
+      ],
+      [
+       3,
+       2637
+      ]
+     ]
+    },
+    "lots": {
+     "n": 20765,
+     "share_plus_minus_5": 0.5922,
+     "most_common_widths": [
+      [
+       10,
+       12393
+      ],
+      [
+       20,
+       2054
+      ],
+      [
+       0,
+       1715
+      ],
+      [
+       3,
+       1205
+      ],
+      [
+       4,
+       890
+      ]
+     ]
+    }
+   },
+   "vermeer": [
+    {
+     "date": "ca. 1670–72",
+     "begin": 1670,
+     "end": 1672,
+     "title": "Allegory of the Catholic Faith",
+     "link": "http://www.metmuseum.org/art/collection/search/437877"
+    },
+    {
+     "date": "ca. 1656–57",
+     "begin": 1656,
+     "end": 1657,
+     "title": "A Maid Asleep",
+     "link": "http://www.metmuseum.org/art/collection/search/437878"
+    },
+    {
+     "date": "ca. 1665–67",
+     "begin": 1665,
+     "end": 1667,
+     "title": "Study of a Young Woman",
+     "link": "http://www.metmuseum.org/art/collection/search/437879"
+    },
+    {
+     "date": "ca. 1662–63",
+     "begin": 1662,
+     "end": 1663,
+     "title": "Young Woman with a Lute",
+     "link": "http://www.metmuseum.org/art/collection/search/437880"
+    },
+    {
+     "date": "ca. 1662",
+     "begin": 1657,
+     "end": 1667,
+     "title": "Young Woman with a Water Pitcher",
+     "link": "http://www.metmuseum.org/art/collection/search/437881"
+    },
+    {
+     "date": "",
+     "begin": 1900,
+     "end": 1924,
+     "title": "A Young Woman Reading",
+     "link": "http://www.metmuseum.org/art/collection/search/437882"
+    }
+   ],
+   "only_circa_1701": [
+    {
+     "date": "ca. 1701",
+     "begin": 1676,
+     "end": 1726,
+     "title": "Prince A'zam Shah Enters Ahmedabad",
+     "artist": "Chitarman II (Kalyan Das)",
+     "number": "2022.194",
+     "link": "http://www.metmuseum.org/art/collection/search/76035"
+    }
+   ]
+  },
+  "Cleveland": {
+   "rows": 68832,
+   "kinds": {
+    "exact": 28982,
+    "circa": 8874,
+    "other": 30856,
+    "circa_bc": 120
+   },
+   "objects": {
+    "exact": {
+     "n": 26425,
+     "share_end_0": 0.1071,
+     "share_end_0_lo": 0.1034,
+     "share_end_0_hi": 0.1109,
+     "share_end_0_or_5": 0.1905,
+     "share_mult_50": 0.0181,
+     "share_mult_100": 0.0047,
+     "whipple": 95.2318,
+     "whipple_lo": 92.8871,
+     "whipple_hi": 97.6215,
+     "rounded_share": -0.0119
+    },
+    "circa": {
+     "n": 8776,
+     "share_end_0": 0.5077,
+     "share_end_0_lo": 0.4973,
+     "share_end_0_hi": 0.5182,
+     "share_end_0_or_5": 0.736,
+     "share_mult_50": 0.2035,
+     "share_mult_100": 0.1684,
+     "whipple": 367.9923,
+     "whipple_lo": 363.33,
+     "whipple_hi": 372.5512,
+     "rounded_share": 0.67
+    },
+    "exact_named": {
+     "n": 25477,
+     "share_end_0": 0.1072,
+     "share_end_0_lo": 0.1035,
+     "share_end_0_hi": 0.1111,
+     "share_end_0_or_5": 0.1905,
+     "share_mult_50": 0.018,
+     "share_mult_100": 0.0044,
+     "whipple": 95.2428,
+     "whipple_lo": 92.8552,
+     "whipple_hi": 97.677,
+     "rounded_share": -0.0119
+    },
+    "circa_named": {
+     "n": 6532,
+     "share_end_0": 0.3918,
+     "share_end_0_lo": 0.38,
+     "share_end_0_hi": 0.4037,
+     "share_end_0_or_5": 0.6626,
+     "share_mult_50": 0.1655,
+     "share_mult_100": 0.1401,
+     "whipple": 331.2921,
+     "whipple_lo": 325.5125,
+     "whipple_hi": 336.9762,
+     "rounded_share": 0.5782
+    },
+    "exact_anonymous": {
+     "n": 948,
+     "share_end_0": 0.1034,
+     "share_end_0_lo": 0.0856,
+     "share_end_0_hi": 0.1244,
+     "share_end_0_or_5": 0.1899,
+     "share_mult_50": 0.0211,
+     "share_mult_100": 0.0148,
+     "whipple": 94.9367,
+     "whipple_lo": 83.0887,
+     "whipple_hi": 108.0364,
+     "rounded_share": -0.0127
+    },
+    "circa_anonymous": {
+     "n": 2244,
+     "share_end_0": 0.8454,
+     "share_end_0_lo": 0.8298,
+     "share_end_0_hi": 0.8597,
+     "share_end_0_or_5": 0.9496,
+     "share_mult_50": 0.3142,
+     "share_mult_100": 0.2509,
+     "whipple": 474.8217,
+     "whipple_lo": 469.9011,
+     "whipple_hi": 478.974,
+     "rounded_share": 0.9371
+    }
+   },
+   "lots": {
+    "exact": {
+     "n": 18681,
+     "share_end_0": 0.0971,
+     "share_end_0_lo": 0.0929,
+     "share_end_0_hi": 0.1014,
+     "share_end_0_or_5": 0.1859,
+     "share_mult_50": 0.015,
+     "share_mult_100": 0.0047,
+     "whipple": 92.9554,
+     "whipple_lo": 90.1984,
+     "whipple_hi": 95.777,
+     "rounded_share": -0.0176
+    },
+    "circa": {
+     "n": 4470,
+     "share_end_0": 0.4472,
+     "share_end_0_lo": 0.4327,
+     "share_end_0_hi": 0.4618,
+     "share_end_0_or_5": 0.6054,
+     "share_mult_50": 0.1586,
+     "share_mult_100": 0.1034,
+     "whipple": 302.6846,
+     "whipple_lo": 295.4779,
+     "whipple_hi": 309.8008,
+     "rounded_share": 0.5067
+    },
+    "exact_named": {
+     "n": 18294,
+     "share_end_0": 0.0945,
+     "share_end_0_lo": 0.0904,
+     "share_end_0_hi": 0.0988,
+     "share_end_0_or_5": 0.1818,
+     "share_mult_50": 0.0144,
+     "share_mult_100": 0.004,
+     "whipple": 90.9041,
+     "whipple_lo": 88.1431,
+     "whipple_hi": 93.7319,
+     "rounded_share": -0.0227
+    },
+    "circa_named": {
+     "n": 3436,
+     "share_end_0": 0.3405,
+     "share_end_0_lo": 0.3249,
+     "share_end_0_hi": 0.3565,
+     "share_end_0_or_5": 0.5096,
+     "share_mult_50": 0.0975,
+     "share_mult_100": 0.0608,
+     "whipple": 254.8021,
+     "whipple_lo": 246.4436,
+     "whipple_hi": 263.1498,
+     "rounded_share": 0.387
+    },
+    "exact_anonymous": {
+     "n": 395,
+     "share_end_0": 0.2177,
+     "share_end_0_lo": 0.1798,
+     "share_end_0_hi": 0.261,
+     "share_end_0_or_5": 0.3747,
+     "share_mult_50": 0.0456,
+     "share_mult_100": 0.0354,
+     "whipple": 187.3418,
+     "whipple_lo": 164.1852,
+     "whipple_hi": 211.7054,
+     "rounded_share": 0.2184
+    },
+    "circa_anonymous": {
+     "n": 1041,
+     "share_end_0": 0.8021,
+     "share_end_0_lo": 0.7768,
+     "share_end_0_hi": 0.8252,
+     "share_end_0_or_5": 0.9241,
+     "share_mult_50": 0.3593,
+     "share_mult_100": 0.243,
+     "whipple": 462.0557,
+     "whipple_lo": 453.2095,
+     "whipple_hi": 469.3426,
+     "rounded_share": 0.9051
+    }
+   },
+   "departments_anonymous_rounder": [
+    3,
+    3
+   ],
+   "label_counts": {
+    "c. 1599": 0,
+    "c. 1600": 51,
+    "c. 1601": 0,
+    "c. 1699": 0,
+    "c. 1700": 237,
+    "c. 1701": 1,
+    "c. 1749": 0,
+    "c. 1750": 86,
+    "c. 1751": 0,
+    "c. 1799": 2,
+    "c. 1800": 166,
+    "c. 1801": 2,
+    "c. 1849": 3,
+    "c. 1850": 59,
+    "c. 1851": 8,
+    "c. 1899": 9,
+    "c. 1900": 220,
+    "c. 1901": 3
+   },
+   "top_circa_years_objects": [
+    [
+     1560,
+     659
+    ],
+    [
+     1405,
+     658
+    ],
+    [
+     1500,
+     632
+    ],
+    [
+     1375,
+     330
+    ],
+    [
+     1700,
+     328
+    ],
+    [
+     1470,
+     312
+    ],
+    [
+     1900,
+     228
+    ],
+    [
+     1800,
+     169
+    ],
+    [
+     1890,
+     143
+    ],
+    [
+     1937,
+     133
+    ]
+   ],
+   "top_circa_years_lots": [
+    {
+     "year": 1560,
+     "objects": 659,
+     "largest_lot": [
+      "1962.279",
+      654
+     ]
+    },
+    {
+     "year": 1405,
+     "objects": 658,
+     "largest_lot": [
+      "1964.40",
+      658
+     ]
+    },
+    {
+     "year": 1500,
+     "objects": 632,
+     "largest_lot": [
+      "1963.256",
+      561
+     ]
+    },
+    {
+     "year": 1375,
+     "objects": 330,
+     "largest_lot": [
+      "1962.287",
+      329
+     ]
+    },
+    {
+     "year": 1700,
+     "objects": 328,
+     "largest_lot": [
+      "1949.227",
+      173
+     ]
+    }
+   ],
+   "circa_1701_any_form": [
+    {
+     "date": "c. 1701",
+     "title": "Portrait of Francesca Gommi Maratti",
+     "number": "2018.1"
+    }
+   ],
+   "circa_bc": {
+    "n": 120,
+    "share_mult_10": 0.9583,
+    "share_mult_100": 0.575
+   }
+  }
+ }
+}

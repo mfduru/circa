@@ -1,0 +1,25 @@
+museum,century,start,group,n,share_end_0,share_end_0_lo,share_end_0_hi,whipple
+Met,15th century,1400,maker recorded,232,0.4267,0.3648,0.4911,342.7
+Met,15th century,1400,no maker recorded,179,0.7765,0.7101,0.8314,477.7
+Met,16th century,1500,maker recorded,957,0.302,0.2737,0.3318,253.9
+Met,16th century,1500,no maker recorded,413,0.7797,0.7372,0.817,468.5
+Met,17th century,1600,maker recorded,1227,0.3504,0.3243,0.3776,241.2
+Met,17th century,1600,no maker recorded,461,0.8156,0.7777,0.8484,466.4
+Met,18th century,1700,maker recorded,3121,0.3316,0.3153,0.3483,269.0
+Met,18th century,1700,no maker recorded,1396,0.6533,0.6279,0.6778,451.6
+Met,19th century,1800,maker recorded,4572,0.343,0.3293,0.3568,259.0
+Met,19th century,1800,no maker recorded,2201,0.4998,0.4789,0.5206,337.8
+Met,20th century,1900,maker recorded,5355,0.2585,0.2469,0.2703,199.4
+Met,20th century,1900,no maker recorded,1109,0.4112,0.3826,0.4404,271.4
+Cleveland,15th century,1400,maker recorded,118,0.5254,0.436,0.6133,385.6
+Cleveland,15th century,1400,no maker recorded,78,0.7821,0.6784,0.8592,435.9
+Cleveland,16th century,1500,maker recorded,273,0.3516,0.2974,0.41,274.7
+Cleveland,16th century,1500,no maker recorded,109,0.8073,0.7234,0.8704,467.9
+Cleveland,17th century,1600,maker recorded,259,0.3784,0.3215,0.4388,254.8
+Cleveland,17th century,1600,no maker recorded,122,0.8525,0.7788,0.9046,483.6
+Cleveland,18th century,1700,maker recorded,454,0.4273,0.3826,0.4732,340.3
+Cleveland,18th century,1700,no maker recorded,257,0.8249,0.7737,0.8665,480.5
+Cleveland,19th century,1800,maker recorded,912,0.3224,0.2928,0.3534,237.9
+Cleveland,19th century,1800,no maker recorded,267,0.8015,0.7495,0.8449,462.5
+Cleveland,20th century,1900,maker recorded,1400,0.2936,0.2703,0.318,221.1
+Cleveland,20th century,1900,no maker recorded,125,0.712,0.6272,0.7841,408.0

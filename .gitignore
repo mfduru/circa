@@ -1,0 +1,7 @@
+# The museum files and the record file are rebuilt by run_all.sh (about 500 MB).
+data/
+# Built by run_all.sh: the Excel file, the link preview images and the two pages.
+site/
+*.part
+__pycache__/
+.DS_Store
