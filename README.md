@@ -40,10 +40,12 @@ little from one version to the next.
 | 4 | `scripts/build_pages.py` | Python 3 standard library | `site/circa/index.html`, `site/circa/tr/index.html`, `site/circa/circa.js` |
 
 `./run_all.sh` runs all four steps. Step 1 reads both files in about 20 seconds. Every number in the
-essay is in `results/`, and `results/console.txt` is the printed summary.
+essay is in `results/`, and `results/console.txt` is the printed summary. The object details in the
+Turkish text (materials, sizes, museum notes) were read from the museums' own records in December 2026.
 
-The pages need no JavaScript to show the charts: both are plain HTML and CSS, and `web/circa.js` only
-adds tooltips. The site does not allow inline scripts, so all JavaScript lives in that one file.
+The pages need no JavaScript: the charts, the tables and the one formula (MathML) are plain HTML and
+CSS, and `web/circa.js` only adds tooltips to the charts. The site does not allow inline scripts, so all
+JavaScript lives in that one file.
 
 ## Method
 
@@ -63,9 +65,11 @@ The Method section of the essay gives the details and the limits.
 
 ## Files
 
-- `essay/`: the essay in English and Turkish (Markdown), the source of the two pages
+- `essay/`: the essay in English and Turkish (Markdown), the source of the two pages. The Turkish text
+  was rewritten on 11 December 2026 and is longer than the English one. Its three tables are checked
+  against `results/` cell by cell when the pages are built.
 - `results/`: last digit counts, centuries by maker, departments and `results.json`
-- `web/circa.js`: tooltips for the two charts
+- `web/circa.js`: tooltips for the charts
 - `fonts/`: Bricolage Grotesque for the link preview images
 
 ## Licence

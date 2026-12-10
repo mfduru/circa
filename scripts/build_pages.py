@@ -8,8 +8,8 @@ Reads  essay/essay_en.md, essay/essay_tr.md, results/last_digits.csv,
        results/centuries_by_maker.csv, web/circa.js and the Excel file in site/circa/.
 Writes site/circa/index.html, site/circa/tr/index.html and site/circa/circa.js.
 
-The two charts are plain HTML and CSS, so they show without JavaScript.
-circa.js only adds tooltips. The site's Content Security Policy allows no
+The charts, the tables and the one formula (MathML) are plain HTML and CSS,
+so they show without JavaScript. circa.js only adds tooltips to the charts. The site's Content Security Policy allows no
 inline scripts, so the page keeps all JavaScript in that file.
 Standard library only.
 """
@@ -30,11 +30,15 @@ URL = {"en": BASE, "tr": BASE + "tr/"}
 REPO = "https://github.com/mfduru/circa"
 XLSX = "museum_circa_dates.xlsx"
 PUBLISHED = "2026-12-05"
-MODIFIED = "2026-12-05"
+MODIFIED = {"en": "2026-12-05", "tr": "2026-12-11"}  # the Turkish text was rewritten on 11 December 2026
+DATA_MODIFIED = "2026-12-05"                         # the Excel file
 OG_VERSION = "1"
 WPM = {"en": 230, "tr": 170}  # reading speed in words a minute; Turkish words are longer
 
-SECTION_IDS = ["census", "zero", "nameless", "range", "reading", "method", "sources"]
+SECTION_IDS = {"en": ["census", "zero", "nameless", "range", "reading", "method", "sources"],
+               "tr": ["census", "zero", "book", "bce", "nameless", "highlights", "range", "reading", "method",
+                      "sources"]}
+CHARTS = {"en": ["digits", "centuries"], "tr": ["digits"]}  # the Turkish text gives the centuries as Tablo 3
 NOTES_FROM = "method"            # Method and Sources go in the grey band at the end
 HIGHLIGHT = ("Met", 1600)        # the row the essay quotes: 17th century at the Met
 PERSON = {"@type": "Person", "name": "Duru Ünalan", "url": SITE + "/"}
@@ -46,7 +50,11 @@ CITATIONS = [
     "https://doi.org/10.1080/01621459.1927.10502953",
     "https://www.getty.edu/publications/categories-description-works-art/categories/object-architecture-group/4/",
 ]
+CITATIONS_EXTRA = {"en": [], "tr": ["https://doi.org/10.1287/mnsc.2015.2417"]}
 DASHES = "-\u2010\u2011\u2012\u2013\u2014\u2015\u2212"
+# visible text the dash and question mark check lets through, each for a reason
+ALLOWED = {"Neden mi? Neden olmas\u0131n.": "the author's own aside in the Turkish text",
+           "Reference-Dependent Preferences": "a paper title, quoted as published"}
 
 T = {
     "en": {
@@ -62,7 +70,7 @@ T = {
         "home": SITE + "/", "home_name": "Duru \u00dcnalan",
         "lang_nav": "Language", "en_title": "English", "tr_title": "T\u00fcrk\u00e7e",
         "eyebrow": "Essay \u00b7 Open museum data",
-        "date": "5 December 2026", "read": "{n} min read",
+        "date": "5 December 2026", "read": "{n} min read", "updated": None,
         "dl": "Download the cleaned data (Excel, {size})", "gh": "See the code on GitHub",
         "cards_aria": "Two dates as the Met\u2019s records write them",
         "cards": [("0", "<b>389</b> records at the Met"), ("1", "<b>1</b> record at the Met")],
@@ -123,15 +131,16 @@ T = {
         "lang_nav": "Dil", "en_title": "English", "tr_title": "T\u00fcrk\u00e7e",
         "eyebrow": "Deneme \u00b7 A\u00e7\u0131k m\u00fcze verisi",
         "date": "5 Aral\u0131k 2026", "read": "{n} dakikal\u0131k okuma",
+        "updated": "11 Aral\u0131k 2026\u2019da g\u00fcncellendi",
         "dl": "Temizlenmi\u015f veriyi indir (Excel, {size})", "gh": "Kodu GitHub\u2019da g\u00f6r",
         "cards_aria": "Met kay\u0131tlar\u0131nda yaz\u0131ld\u0131\u011f\u0131 bi\u00e7imiyle iki tarih",
         "cards": [("0", "Met\u2019te <b>389</b> kay\u0131t"), ("1", "Met\u2019te <b>1</b> kay\u0131t")],
         "cards_note": "Met a\u00e7\u0131k verisindeki tarih sat\u0131rlar\u0131, 30 Kas\u0131m 2026 s\u00fcr\u00fcm\u00fc",
         "table_view": "Tablo g\u00f6r\u00fcn\u00fcm\u00fc",
-        "data_code": "**Veri ve kod.** Temizlenmi\u015f veri bir [Excel dosyas\u0131nda]({xlsx}) ({size}, CC0). "
-                     "README sayfas\u0131 her s\u00fctunu ve temizleme ad\u0131m\u0131n\u0131 a\u00e7\u0131kl\u0131yor. "
-                     "Say\u0131lar\u0131, Excel dosyas\u0131n\u0131 ve bu sayfay\u0131 \u00fcreten kod "
-                     "[GitHub\u2019da]({repo}).",
+        "data_code": "**Veri ve kod.** Temizlenmi\u015f veri bir [Excel dosyas\u0131nda]({xlsx}) duruyor ({size}, "
+                     "CC0). Dosyadaki README sayfas\u0131 her s\u00fctunu ve temizleme ad\u0131m\u0131n\u0131 "
+                     "a\u00e7\u0131kl\u0131yor. Say\u0131lar\u0131, Excel dosyas\u0131n\u0131 ve bu sayfay\u0131 "
+                     "\u00fcreten kod da [GitHub\u2019da]({repo}).",
         "software_extra": "[XlsxWriter](https://xlsxwriter.readthedocs.io/), Excel dosyas\u0131 i\u00e7in. "
                           "Betik: export_excel.py.",
         "footer": "Haz\u0131rlayan: Duru \u00dcnalan, Aral\u0131k 2026. Metropolitan Sanat M\u00fczesi ile "
@@ -239,6 +248,10 @@ def parse_md(text):
             doc["dek"] = b[1:-1]
         elif b.startswith("## "):
             doc["blocks"].append(("h2", b[3:].strip()))
+        elif b.startswith("```latex\n") and b.endswith("\n```"):
+            doc["blocks"].append(("math", b[len("```latex\n"):-len("\n```")].strip()))
+        elif b.startswith("::: ") and b.endswith("\n:::"):
+            doc["blocks"].append(fenced(b))
         elif b.startswith("&#91;embedded content:"):
             cap = b[len("&#91;embedded content:"):].strip()
             doc["blocks"].append(("fig", re.sub(r"\\?\]$", "", cap).strip()))
@@ -249,6 +262,69 @@ def parse_md(text):
         else:
             doc["blocks"].append(("p", " ".join(b.split("\n"))))
     return doc
+
+
+def fenced(b):
+    """'::: chart <id>' with its source line, or '::: table <id>' with a bold title, | rows | and a source line."""
+    lines = b.split("\n")[:-1]
+    kind, fid = lines[0][4:].split()
+    if kind == "chart":
+        return ("chart", {"id": fid, "note": " ".join(lines[1:])})
+    assert kind == "table", lines[0]
+    title = lines[1]
+    assert title.startswith("**") and title.endswith("**"), title
+    rows = [[c.strip() for c in ln.strip()[1:-1].split("|")] for ln in lines[2:] if ln.startswith("|")]
+    assert len({len(r) for r in rows}) == 1, f"table {fid}: rows of different length"
+    note = " ".join(ln for ln in lines[2:] if not ln.startswith("|"))
+    return ("table", {"id": fid, "title": title[2:-2], "rows": rows, "note": note})
+
+
+def latex_mathml(src):
+    """The small LaTeX subset of the essay's formula, written out as MathML, so the page needs no script."""
+    toks = re.findall(r"\\text\{[^}]*\}|\\[A-Za-z]+|\d+|[A-Za-z]|\S", src)
+    pos = 0
+
+    def atom():
+        nonlocal pos
+        t = toks[pos]
+        pos += 1
+        if t.startswith("\\text{"):
+            return f"<mtext>{esc(t[6:-1])}</mtext>"
+        if t == "{":
+            return "<mrow>" + run("}") + "</mrow>"
+        if t == "\\frac":
+            num_, den = atom(), atom()
+            return f"<mfrac>{num_}{den}</mfrac>"
+        if t in ("\\left", "\\right"):
+            return atom()                      # the fence that follows
+        if t in ("\\dots", "\\cdots"):
+            return "<mo>\u22ef</mo>"
+        if t == "\\times":
+            return "<mo>\u00d7</mo>"
+        if t.isdigit():
+            return f"<mn>{t}</mn>"
+        if t.isalpha():
+            return f"<mi>{t}</mi>"
+        if t in "+=()":
+            return f"<mo>{t}</mo>"
+        raise ValueError(f"formula: no MathML for {t!r}")
+
+    def run(end=None):
+        nonlocal pos
+        out = []
+        while pos < len(toks) and toks[pos] != end:
+            a = atom()
+            while pos < len(toks) and toks[pos] in ("_", "^"):
+                op = toks[pos]
+                pos += 1
+                a = f"<msub>{a}{atom()}</msub>" if op == "_" else f"<msup>{a}{atom()}</msup>"
+            out.append(a)
+        if end:
+            assert pos < len(toks), "formula: missing }"
+            pos += 1
+        return "".join(out)
+
+    return f'<math display="block"><mrow>{run()}</mrow></math>'
 
 
 def link_scripts(h):
@@ -295,6 +371,61 @@ def xlsx_records(path):
         sheet = z.read("xl/" + target.group(1).lstrip("/").replace("xl/", "")).decode()
         ref = re.search(r'<dimension ref="A1:[A-Z]+(\d+)"', sheet).group(1)
     return int(ref) - 1
+
+
+def load_tables(root, cent):
+    """What each table of the Turkish text must say, cell by cell, from the result files (None: not checked)."""
+    res = json.loads((root / "results" / "results.json").read_text(encoding="utf-8"))
+    counts = {}
+    for r in read_csv(root / "results" / "last_digits.csv"):
+        if r["unit"] == "lots":
+            counts.setdefault((r["museum"], r["group"]), {})[int(r["digit"])] = int(r["count"])
+    cols = [("Met", "exact"), ("Met", "circa"), ("Cleveland", "exact"), ("Cleveland", "circa")]
+
+    def digit_rows(lang):
+        rows = [[], [], [], [], []]
+        for m, g in cols:
+            c = counts[(m, g)]
+            n = sum(c.values())
+            lots = res["museums"][m]["lots"][g]
+            assert n == lots["n"], (m, g)
+            rows[0].append(num(c[0] / n * 100, lang, 1))
+            rows[1].append(num(c[5] / n * 100, lang, 1))
+            rows[2].append(num((n - c[0] - c[5]) / n / 8 * 100, lang, 1))
+            rows[3].append(num(lots["whipple"], lang, 0))
+            rows[4].append(num(n, lang, 0))
+        return [[None] + r for r in rows]
+
+    def neighbour_rows(lang):
+        lab = res["museums"]["Met"]["label_counts"]
+        return [[str(y)] + [num(lab[f"ca. {y + d}"], lang, 0) for d in (-1, 0, 1)]
+                for y in (1600, 1700, 1750, 1800, 1850, 1900)]
+
+    def exact(v):  # the CSV keeps four decimals; go back to the count first, so 139/179 shows as 77,7
+        return round(v["s"] * v["n"]) / v["n"]
+
+    def century_rows(lang):
+        return [[century(s, lang)] + [num(exact(cent[(m, s)][g]) * 100, lang, 1)
+                                      for m in ("Met", "Cleveland") for g in ("named", "anon")]
+                for s in (1400, 1500, 1600, 1700, 1800, 1900)]
+
+    return {"digits": digit_rows, "neighbours": neighbour_rows, "centuries": century_rows}
+
+
+def essay_table(lang, spec, expect):
+    """A table of the text, checked against the result files, with its title and source line."""
+    head, rows = spec["rows"][0], spec["rows"][1:]
+    want = expect[spec["id"]](lang)
+    assert len(want) == len(rows), f"{lang}: table {spec['id']} has {len(rows)} rows, expected {len(want)}"
+    for r, w in zip(rows, want):
+        assert len(r) == len(w), f"{lang}: table {spec['id']}, row {r[0]}: {len(r)} cells, expected {len(w)}"
+        for got, exp in zip(r, w):
+            assert exp is None or got == exp, f"{lang}: table {spec['id']}, row {r[0]}: {got} in the text, {exp} in the data"
+    return f'''<figure class="fig tab" id="t-{spec["id"]}">
+  <figcaption><span class="ft">{md_inline(spec["title"])}</span></figcaption>
+  {table(head, rows, right=set(range(1, len(head))))}
+  <p class="src">{md_inline(spec["note"])}</p>
+</figure>'''
 
 
 # ── charts ────────────────────────────────────────────────────────────────
@@ -533,6 +664,18 @@ details.tv[open] summary{color:var(--ink)}
 #tip b{display:block;margin-bottom:4px;font-size:13.5px}
 #tip table{border-collapse:collapse}#tip td{padding:1px 0;vertical-align:top}
 #tip td+td{padding-left:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* lists, tables and the formula in the text */
+.items{margin:0 0 1.15em;padding-left:1.3em}
+.items li{margin:0 0 .6em;padding-left:.2em}
+.items li::marker{color:var(--s1)}
+.fig.tab{padding-bottom:18px}
+.fig.tab .ft{margin-bottom:12px}
+.tab .numtab th{white-space:normal;vertical-align:bottom}
+.tab .numtab td:first-child{white-space:normal;min-width:7.5em}
+.formula{overflow-x:auto;margin:1.4em 0 1.6em;padding:6px 0}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
+.formula math{font-size:1.25em}
+@media (max-width:700px){.formula math{font-size:min(1em,3.6vw)}}
 footer{padding:36px 0 56px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
 footer p{margin:0;max-width:80ch}
 @media (max-width:600px){body{font-size:17px}.fig{padding-inline:14px}.numtab{font-size:13px}}
@@ -555,12 +698,13 @@ def words(md_blocks):
     return n
 
 
-def build_body(lang, doc, digits, cent, size_text):
+def build_body(lang, doc, digits, cent, size_text, expect):
     t = T[lang]
-    sections, cur, figs = [], None, 0
+    ids = SECTION_IDS[lang]
+    sections, cur, charts = [], None, []
     for kind, payload in doc["blocks"]:
         if kind == "h2":
-            cur = {"id": SECTION_IDS[sum(1 for s in sections if s["id"])], "title": payload, "html": []}
+            cur = {"id": ids[sum(1 for s in sections if s["id"])], "title": payload, "html": []}
             sections.append(cur)
             continue
         if cur is None:
@@ -575,15 +719,21 @@ def build_body(lang, doc, digits, cent, size_text):
             if cur["id"] == "sources" and cur["html"] and "refh" in cur["html"][-1] and items[0].startswith("Python 3"):
                 items.append(t["software_extra"])
             lis = "".join(f"<li>{link_scripts(md_inline(i))}</li>" for i in items)
-            cur["html"].append(f'<ul class="refs">{lis}</ul>')
-        elif kind == "fig":
-            figs += 1
-            maker = chart_digits if figs == 1 else chart_centuries
-            data = digits if figs == 1 else cent
-            cur["html"].append(maker(lang, data, payload))
+            cls = "refs" if cur["id"] == "sources" else "items"
+            cur["html"].append(f'<ul class="{cls}">{lis}</ul>')
+        elif kind in ("fig", "chart"):            # fig: the doc export's placeholder, charts in CHARTS order
+            cid = CHARTS[lang][len(charts)] if kind == "fig" else payload["id"]
+            note = payload if kind == "fig" else payload["note"]
+            charts.append(cid)
+            maker, data = {"digits": (chart_digits, digits), "centuries": (chart_centuries, cent)}[cid]
+            cur["html"].append(maker(lang, data, note))
+        elif kind == "table":
+            cur["html"].append(essay_table(lang, payload, expect))
+        elif kind == "math":
+            cur["html"].append(f'<div class="formula">{latex_mathml(payload)}</div>')
     titled = [s for s in sections if s["id"]]
-    assert len(titled) == len(SECTION_IDS), f"{lang}: expected {len(SECTION_IDS)} sections, got {len(titled)}"
-    assert figs == 2, f"{lang}: expected 2 chart placeholders, got {figs}"
+    assert len(titled) == len(ids), f"{lang}: expected {len(ids)} sections, got {len(titled)}"
+    assert charts == CHARTS[lang], f"{lang}: expected charts {CHARTS[lang]}, got {charts}"
     # the Method section ends with where to find the data and the code
     method = next(s for s in sections if s["id"] == "method")
     method["html"].append("<p>" + md_inline(t["data_code"].format(
@@ -607,12 +757,12 @@ def head(lang, doc, size_text, records, n_words, js_name):
     article = {
         "@type": "Article", "@id": url + "#article", "url": url, "mainEntityOfPage": url,
         "headline": doc["title"].replace("'", "\u2019"), "name": t["title_tag"], "description": t["description"],
-        "keywords": t["keywords"], "inLanguage": lang, "datePublished": PUBLISHED, "dateModified": MODIFIED,
+        "keywords": t["keywords"], "inLanguage": lang, "datePublished": PUBLISHED, "dateModified": MODIFIED[lang],
         "wordCount": n_words,
         "image": {"@type": "ImageObject", "url": f"{BASE}og_{lang}.png", "width": 1200, "height": 630},
         "author": PERSON, "publisher": PERSON,
         "isPartOf": {"@type": "WebSite", "name": "Duru \u00dcnalan", "url": SITE + "/"},
-        "isBasedOn": [MET_DATA, CMA_DATA], "citation": CITATIONS,
+        "isBasedOn": [MET_DATA, CMA_DATA], "citation": CITATIONS + CITATIONS_EXTRA[lang],
         "about": [{"@type": "Thing", "name": n, "sameAs": s} for n, s in t["about"]],
         "mentions": [{"@type": "Museum", "name": "The Metropolitan Museum of Art", "url": "https://www.metmuseum.org/"},
                      {"@type": "Museum", "name": "Cleveland Museum of Art", "url": "https://www.clevelandart.org/"}],
@@ -624,7 +774,7 @@ def head(lang, doc, size_text, records, n_words, js_name):
     dataset = {
         "@type": "Dataset", "@id": url + "#data", "url": url, "name": t["ds_name"],
         "description": t["ds_desc"].format(rec=num(records, lang, 0)), "keywords": t["keywords"],
-        "inLanguage": lang, "creator": PERSON, "dateModified": MODIFIED, "isAccessibleForFree": True,
+        "inLanguage": lang, "creator": PERSON, "dateModified": DATA_MODIFIED, "isAccessibleForFree": True,
         "license": "https://creativecommons.org/publicdomain/zero/1.0/",
         "isBasedOn": [MET_DATA, CMA_DATA], "variableMeasured": t["ds_vars"],
         "distribution": [{"@type": "DataDownload", "contentUrl": BASE + XLSX, "contentSize": size_text,
@@ -667,7 +817,7 @@ def head(lang, doc, size_text, records, n_words, js_name):
 <meta property="og:locale" content="{t["og_locale"]}">
 <meta property="og:locale:alternate" content="{t["og_locale_alt"]}">
 <meta property="article:published_time" content="{PUBLISHED}">
-<meta property="article:modified_time" content="{MODIFIED}">
+<meta property="article:modified_time" content="{MODIFIED[lang]}">
 <meta property="article:author" content="{SITE}/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
@@ -681,16 +831,17 @@ def head(lang, doc, size_text, records, n_words, js_name):
 </head>'''
 
 
-def page(lang, doc, digits, cent, size_text, records, js_name):
+def page(lang, doc, digits, cent, size_text, records, js_name, expect):
     t = T[lang]
-    essay, notes = build_body(lang, doc, digits, cent, size_text)
+    essay, notes = build_body(lang, doc, digits, cent, size_text, expect)
     blocks = doc["blocks"]
-    split = [i for i, b in enumerate(blocks) if b[0] == "h2"][SECTION_IDS.index(NOTES_FROM)]
+    split = [i for i, b in enumerate(blocks) if b[0] == "h2"][SECTION_IDS[lang].index(NOTES_FROM)]
     n_words = words(blocks)
     minutes = max(1, round(words(blocks[:split]) / WPM[lang]))
     cards = "".join(
         f'<div class="lbl"><p class="d">ca. 170<em>{d}</em></p><p class="n">{n}</p></div>' for d, n in t["cards"])
     title = md_inline(doc["title"])
+    updated = (f' \u00b7 <time datetime="{MODIFIED[lang]}">{esc(t["updated"])}</time>' if t["updated"] else "")
     en_cur = ' aria-current="page"' if lang == "en" else ""
     tr_cur = ' aria-current="page"' if lang == "tr" else ""
     return head(lang, doc, size_text, records, n_words, js_name) + f'''
@@ -711,7 +862,7 @@ def page(lang, doc, digits, cent, size_text, records, js_name):
       <p class="eyebrow">{esc(t["eyebrow"])}</p>
       <h1>{title}</h1>
       <p class="dek">{md_inline(doc["dek"])}</p>
-      <p class="meta"><time datetime="{PUBLISHED}">{esc(t["date"])}</time> \u00b7 {esc(t["read"].format(n=minutes))}</p>
+      <p class="meta"><time datetime="{PUBLISHED}">{esc(t["date"])}</time>{updated} \u00b7 {esc(t["read"].format(n=minutes))}</p>
       <p class="get"><a class="dl" href="/circa/{XLSX}" download>{ICON_DL}<span>{esc(t["dl"].format(size=size_text))}</span></a><a class="dl" href="{REPO}">{ICON_GH}<span>{esc(t["gh"])}</span></a></p>
     </div>
     <aside class="labels" aria-label="{esc(t["cards_aria"])}">{cards}<p class="lnote">{esc(t["cards_note"])}</p></aside>
@@ -788,6 +939,8 @@ def check(page_html, where):
     v = Visible()
     v.feed(page_html)
     text = " ".join(v.parts)
+    for allowed in ALLOWED:
+        text = text.replace(allowed, "")
     problems = []
     for ch in DASHES + "?":
         for m in re.finditer(re.escape(ch), text):
@@ -820,6 +973,7 @@ def main():
     mb = xlsx.stat().st_size / 1e6
     records = xlsx_records(xlsx)
     digits, cent = load_data(root)
+    expect = load_tables(root, cent)
 
     js = (root / "web" / "circa.js").read_bytes()
     js_name = f"circa.js?v={hashlib.sha256(js).hexdigest()[:10]}"
@@ -829,7 +983,7 @@ def main():
     for lang in ("en", "tr"):
         doc = parse_md((root / "essay" / f"essay_{lang}.md").read_text(encoding="utf-8"))
         size_text = num(mb, lang, 1) + " MB"
-        html_text = page(lang, doc, digits, cent, size_text, records, js_name)
+        html_text = page(lang, doc, digits, cent, size_text, records, js_name, expect)
         dest = out / ("index.html" if lang == "en" else "tr/index.html")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html_text, encoding="utf-8")
@@ -839,7 +993,7 @@ def main():
     if problems:
         print("\n".join(problems))
         sys.exit(1)
-    print("checks: no dashes, no question marks, no markdown left, no inline scripts")
+    print(f"checks: no dashes or question marks apart from {len(ALLOWED)} allowed phrases, no markdown left, no inline scripts")
 
 
 if __name__ == "__main__":
