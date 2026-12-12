@@ -30,15 +30,16 @@ URL = {"en": BASE, "tr": BASE + "tr/"}
 REPO = "https://github.com/mfduru/circa"
 XLSX = "museum_circa_dates.xlsx"
 PUBLISHED = "2026-12-05"
-MODIFIED = {"en": "2026-12-05", "tr": "2026-12-11"}  # the Turkish text was rewritten on 11 December 2026
+MODIFIED = {"en": "2026-12-12", "tr": "2026-12-11"}  # rewritten text: Turkish 11 December, English 12 December 2026
 DATA_MODIFIED = "2026-12-05"                         # the Excel file
 OG_VERSION = "1"
 WPM = {"en": 230, "tr": 170}  # reading speed in words a minute; Turkish words are longer
 
-SECTION_IDS = {"en": ["census", "zero", "nameless", "range", "reading", "method", "sources"],
+SECTION_IDS = {"en": ["census", "zero", "book", "bce", "nameless", "highlights", "range", "reading", "method",
+                      "sources"],
                "tr": ["census", "zero", "book", "bce", "nameless", "highlights", "range", "reading", "method",
                       "sources"]}
-CHARTS = {"en": ["digits", "centuries"], "tr": ["digits"]}  # the Turkish text gives the centuries as Tablo 3
+CHARTS = {"en": ["digits"], "tr": ["digits"]}  # both texts give the centuries as a table (Table 3, Tablo 3)
 NOTES_FROM = "method"            # Method and Sources go in the grey band at the end
 HIGHLIGHT = ("Met", 1600)        # the row the essay quotes: 17th century at the Met
 PERSON = {"@type": "Person", "name": "Duru Ünalan", "url": SITE + "/"}
@@ -50,10 +51,11 @@ CITATIONS = [
     "https://doi.org/10.1080/01621459.1927.10502953",
     "https://www.getty.edu/publications/categories-description-works-art/categories/object-architecture-group/4/",
 ]
-CITATIONS_EXTRA = {"en": [], "tr": ["https://doi.org/10.1287/mnsc.2015.2417"]}
+CITATIONS_EXTRA = {"en": ["https://doi.org/10.1287/mnsc.2015.2417"], "tr": ["https://doi.org/10.1287/mnsc.2015.2417"]}
 DASHES = "-\u2010\u2011\u2012\u2013\u2014\u2015\u2212"
 # visible text the dash and question mark check lets through, each for a reason
 ALLOWED = {"Neden mi? Neden olmas\u0131n.": "the author's own aside in the Turkish text",
+           "Why? Why not.": "the same aside in the English text",
            "Reference-Dependent Preferences": "a paper title, quoted as published"}
 
 T = {
@@ -70,7 +72,7 @@ T = {
         "home": SITE + "/", "home_name": "Duru \u00dcnalan",
         "lang_nav": "Language", "en_title": "English", "tr_title": "T\u00fcrk\u00e7e",
         "eyebrow": "Essay \u00b7 Open museum data",
-        "date": "5 December 2026", "read": "{n} min read", "updated": None,
+        "date": "5 December 2026", "read": "{n} min read", "updated": "Updated 12 December 2026",
         "dl": "Download the cleaned data (Excel, {size})", "gh": "See the code on GitHub",
         "cards_aria": "Two dates as the Met\u2019s records write them",
         "cards": [("0", "<b>389</b> records at the Met"), ("1", "<b>1</b> record at the Met")],
